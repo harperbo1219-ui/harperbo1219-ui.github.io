@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harper (Tianyi) Bo</title>
+  <meta name="description" content="Harper (Tianyi) Bo — economics undergrad at the intersection of finance and technology." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --fg: #141210;
+      --muted: #6c655c;
+      --accent: #8a7d6d;
+      --line: rgba(20, 18, 16, 0.14);
+      --card: #ece8e0;
+      --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--display);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--fg);
+      font-size: 0.95rem;
+    }
+    .brand span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1.6rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+    nav a.tab {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 2px;
+      transition: color 0.2s ease;
+    }
+    nav a.tab::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    nav a.tab:hover { color: var(--fg); }
+    nav a.tab:hover::after,
+    nav a.tab.active::after { transform: scaleX(1); }
+    nav a.tab.active { color: var(--fg); }
+
+    /* LAYOUT */
+    main { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem 8rem; }
+    section { padding: 6.5rem 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    section[id] { scroll-margin-top: 4.5rem; }
+
+    /* HERO */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px; height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      margin: 0 0 1.4rem;
+    }
+    .intro {
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+      color: var(--muted);
+      max-width: 34rem;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    /* SECTION HEADINGS */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      margin: 0 0 2rem;
+    }
+    .sec-num {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .body-text {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 40rem;
+      margin: 0;
+    }
+
+    /* WORK GRID */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    figure {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    figure:hover { transform: translateY(-4px); border-color: rgba(196,186,176,0.45); }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(0.15);
+      transition: filter 0.3s ease;
+    }
+    figure:hover img { filter: grayscale(0); }
+    figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.9rem 1rem;
+    }
+
+    /* CONTACT */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+    }
+    .contact-links a {
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      padding: 0.7rem 1.3rem;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      transition: all 0.25s ease;
+    }
+    .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* CUSTOM CURSOR (REF-style) */
+    .cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--fg);
+      pointer-events: none;
+      z-index: 1000;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      will-change: transform;
+    }
+    .cursor.hover {
+      width: 46px; height: 46px;
+      background: transparent;
+      border: 1px solid var(--accent);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.has-cursor, body.has-cursor a, body.has-cursor .tab, body.has-cursor figure { cursor: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cursor { display: none; } }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 1rem; font-size: 0.75rem; }
+      .brand { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Harper&nbsp;<span>Bo</span></a>
+      <ul>
+        <li><a href="#about" class="tab">About</a></li>
+        <li><a href="#work" class="tab">Work</a></li>
+        <li><a href="#projects" class="tab">Projects</a></li>
+        <li><a href="#design" class="tab">Design</a></li>
+        <li><a href="#contact" class="tab">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <p class="eyebrow">Design × Technology</p>
+      <h1>Harper<br />(Tianyi) Bo</h1>
+      <p class="intro">Building intuition where design meets technology.</p>
+    </header>
+
+    <section id="about" class="reveal">
+      <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+      <p class="body-text">Coming soon.</p>
+    </section>
+
+    <section id="work" class="reveal">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Selected Work — Photography</h2></div>
+      <div class="work-grid">
+        <figure>
+          <a href="Photos/work-01.jpg" target="_blank" rel="noopener">
+            <img src="Photos/work-01.jpg" alt="Black-and-white street photograph of an ATV wheelie" loading="lazy" width="1600" height="1068" />
+          </a>
+          <figcaption>Street, in motion — 2022</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2></div>
+      <p class="body-text">Coming soon.</p>
+    </section>
+
+    <section id="design" class="reveal">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Design</h2></div>
+      <p class="body-text">Coming soon.</p>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Get in touch</h2></div>
+      <div class="contact-links">
+        <a href="mailto:harperbo1219@gmail.com">Email</a>
+        <a href="https://github.com/harperbo1219-ui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Harper (Tianyi) Bo</span>
+    <span>Built clean &amp; fast.</span>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <script>
+    // Custom cursor (REF-style) — fine pointers only, respects reduced motion
+    (function () {
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cur = document.querySelector(".cursor");
+      if (!fine || reduced || !cur) { if (cur) cur.style.display = "none"; return; }
+      document.body.classList.add("has-cursor");
+      let x = window.innerWidth / 2, y = window.innerHeight / 2, cx = x, cy = y;
+      window.addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; });
+      (function loop() {
+        cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+        cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+        requestAnimationFrame(loop);
+      })();
+      document.querySelectorAll("a, button, figure").forEach((el) => {
+        el.addEventListener("mouseenter", () => cur.classList.add("hover"));
+        el.addEventListener("mouseleave", () => cur.classList.remove("hover"));
+      });
+    })();
+
+    // Scroll-reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // Active-tab scroll-spy
+    const tabs = [...document.querySelectorAll("nav a.tab")];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const id = e.target.getAttribute("id");
+          tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+  </script>
+</body>
+</html>
